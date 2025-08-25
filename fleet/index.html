@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FisherFleet - Premium Seafood Catalogue</title>
+  <meta name="description" content="Explore the freshest seafood selections at FisherFleet, including crabs, lobsters, clams, prawns, and chilled seafood." />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0a1224;
+      --navy-dark: #050b18;
+      --gold: #f5cc58;
+      --gold-dark: #d4af37;
+      --text: #f0f1ef;
+      --shadow: 0 6px 25px rgba(0,0,0,0.6);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body, h1, h2, h3, p, ul, li { margin: 0; padding: 0; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg, var(--navy-dark), var(--navy));
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      scroll-behavior: smooth;
+    }
+    a { color: var(--gold); text-decoration: none; font-weight: 600; }
+    a:hover, nav a.active { color: var(--gold-dark); }
+    .topbar {
+      background: var(--gold);
+      color: #2b1c00;
+      font-weight: 700;
+      text-align: center;
+      padding: 0.8rem 0;
+      font-size: 1.1rem;
+      letter-spacing: 0.6px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      user-select: none;
+    }
+    .features-bar {
+      background: var(--navy);
+      color: var(--gold);
+      font-style: italic;
+      font-weight: 700;
+      padding: 1rem 0;
+      text-align: center;
+      letter-spacing: 1.3px;
+      font-size: 1.1rem;
+      user-select: none;
+      white-space: nowrap;
+      overflow-x: auto;
+      box-shadow: inset 0 -6px 8px -4px rgba(245,204,88,0.5);
+      margin-bottom: 20px;
+    }
+    .features-bar::-webkit-scrollbar { display: none; }
+    header {
+      background: var(--navy);
+      text-align: center;
+      padding: 2.5rem 1rem 2rem 1rem;
+      border-bottom: 3px solid var(--gold-dark);
+    }
+    .logo-row {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 15px;
+    }
+    .logo-row img {
+      width: 320px;
+      max-width: 95vw;
+      height: auto;
+      display: block;
+      margin: 0 auto 20px auto;
+      background: #fff;
+      border-radius: 22px;
+      box-shadow: 0 10px 44px rgba(0,0,0,0.13);
+      object-fit: contain;
+    }
+    .brand-name {
+      font-family: 'Pacifico', cursive;
+      font-size: 3.8rem;
+      color: var(--gold);
+      text-shadow: 0 6px 28px rgba(0,0,0,0.9);
+      margin: 15px 0 10px;
+      letter-spacing: 2px;
+    }
+    .tagline {
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--gold);
+      margin-bottom: 30px;
+      letter-spacing: 1.1px;
+    }
+    nav ul {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 22px;
+      list-style: none;
+      margin-bottom: 20px;
+    }
+    nav li { position: relative; }
+    nav a {
+      font-weight: 700;
+      padding: 10px 20px;
+      border: 1px solid transparent;
+      transition: 0.3s;
+      border-radius: 6px;
+      font-size: 1.1rem;
+      display: block;
+    }
+    nav a:hover, nav a.active { background: var(--gold); color: #111; border-color: var(--gold-dark); }
+    nav a.faded { color: #666; pointer-events: none; }
+    nav ul ul {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: var(--navy);
+      border: 1px solid var(--gold-dark);
+      border-radius: 9px;
+      display: none;
+      min-width: 190px;
+      z-index: 1000;
+      box-shadow: 0 6px 18px rgba(245,204,88,0.5);
+    }
+    nav ul li:hover > ul { display: block; }
+    nav ul ul li { padding: 10px 0; }
+    nav ul ul li a {
+      padding: 10px 25px;
+      border-radius: 0;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    nav ul ul li a:hover { background: var(--gold); color: #111; }
+    main {
+      max-width: 1300px;
+      margin: 40px auto 80px auto;
+      padding: 0 20px;
+    }
+    .intro-text {
+      color: var(--gold);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.4rem;
+      max-width: 900px;
+      margin: 0 auto 40px auto;
+      text-align: center;
+      letter-spacing: 0.7px;
+      line-height: 1.5;
+    }
+    .product-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 36px;
+      margin-bottom: 60px;
+    }
+    .product-card {
+      background: var(--navy);
+      border: 3px solid var(--gold);
+      box-shadow: 0 0 18px rgba(245,204,88,0.65);
+      border-radius: 12px;
+      width: 260px;
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 24px rgba(245,204,88,0.9);
+      border-color: #ffd700;
+      z-index: 10;
+    }
+    .product-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 3px solid var(--gold);
+      transition: transform 0.3s ease;
+      border-radius: 12px 12px 0 0;
+    }
+    .product-card:hover img {
+      transform: scale(1.05);
+    }
+    .product-card h3 {
+      font-family: 'Pacifico', cursive;
+      font-size: 2rem;
+      color: var(--gold);
+      margin: 15px 0 10px;
+      text-align: center;
+    }
+    .product-card p {
+      flex-grow: 1;
+      font-size: 1.1rem;
+      color: #ddd;
+      padding: 0 15px 20px;
+      text-align: center;
+    }
+    .product-card.faded {
+      opacity: 0.25;
+      pointer-events: none;
+    }
+    .info-block {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-bottom: 60px;
+      flex-wrap: wrap;
+    }
+    .services, .contact {
+      background: var(--navy);
+      border: 3px solid var(--gold);
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(245,204,88,0.7);
+      color: #ddd;
+      padding: 30px 40px;
+      width: 460px;
+      min-height: 350px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .services h2, .contact h2 {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.3rem;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .services ul {
+      list-style: none;
+      padding-left: 20px;
+    }
+    .services ul li {
+      margin-bottom: 15px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      position: relative;
+      padding-left: 25px;
+    }
+    .services ul li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--gold);
+      font-size: 1.2rem;
+    }
+    .contact .map img {
+      width: 100%;
+      height: 300px;
+      border-radius: 12px;
+      border: 3px solid var(--gold);
+      box-shadow: 0 0 20px rgba(245,204,88,0.6);
+    }
+    .contact p {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 1.3rem;
+    }
+    .contact p strong {
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .order-online {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+    .order-online h2 {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.8rem;
+      color: var(--gold);
+      margin-bottom: 30px;
+    }
+    .order-online p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      letter-spacing: 0.5px;
+    }
+    .order-online .qr-code {
+      width: 260px;
+      margin: 0 auto 20px;
+      border: 3px solid var(--gold);
+      border-radius: 16px;
+      box-shadow: 0 0 25px rgba(245,204,88,0.75);
+      transition: transform 0.3s ease;
+    }
+    .order-online .qr-code:hover {
+      transform: scale(1.05);
+    }
+    .order-online .qr-code img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 16px;
+    }
+    .order-online a.chat-link {
+      display: inline-block;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--gold);
+      text-decoration: none;
+      margin-top: 10px;
+    }
+    .order-online a.chat-link:hover {
+      text-decoration: underline;
+    }
+    .whatsapp-float {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      width: 72px;
+      height: 72px;
+      background: var(--gold);
+      border-radius: 50%;
+      font-size: 2.6rem;
+      line-height: 72px;
+      text-align: center;
+      color: #111;
+      box-shadow: 0 0 25px rgba(245,204,88,0.9);
+      cursor: pointer;
+      user-select: none;
+      transition: box-shadow 0.3s ease;
+      z-index: 11000;
+    }
+    .whatsapp-float:hover {
+      box-shadow: 0 0 40px rgba(245,204,88,1);
+    }
+    .slides {
+      position: relative;
+      height: 400px;
+      max-width: 960px;
+      margin: 0 auto 2rem auto;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+    }
+    .slides img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+      background-color: var(--navy);
+    }
+    .slides img.active {
+      opacity: 1;
+      position: relative;
+    }
+    button.slider-btn {
+      display: none !important; /* Hide side toggle buttons */
+    }
+    @media (max-width: 1024px) {
+      .product-grid { gap: 30px; justify-content: center; }
+      .product-card { width: 300px; min-width: 280px; }
+      .contact, .services { width: 100%; }
+      .order-online h2 { font-size: 2rem; }
+      .order-online { margin-bottom: 50px; }
+    }
+    @media (max-width: 600px) {
+      .logo-row img { width: 180px; height: 180px; }
+      .brand-name { font-size: 2.8rem; }
+      .tagline { font-size: 1.3rem; margin-bottom: 25px; }
+      nav a { font-size: 1rem; padding: 8px 16px; }
+      .product-card { width: 90vw; margin: 0 auto 30px; }
+      .product-card img { height: 210px; }
+      .product-card h3 { font-size: 1.8rem; }
+      .product-card p { font-size: 1.1rem; }
+      .order-online .qr-code { width: 80vw; max-width: 320px; margin-bottom: 30px; }
+      .order-online a.chat-link { font-size: 1.8rem; }
+      .slides { height: 200px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar" aria-label="Honoring Singapore 60 years celebration">
+    Honoring 60 years of resilience, innovation, and harmony — Majulah Singapura!
+  </div>
+  <div class="features-bar" aria-label="Top selling points">
+    Premium seafood • Handpicked & Graded • Quality Assured • Fresh from Source • Island-wide Delivery • Trusted by Chefs & Restaurants
+  </div>
+  <header>
+    <div class="logo-row">
+      <img src="ong.jpg" alt="FisherFleet Logo" />
+    </div>
+    <div class="brand-name">FisherFleet</div>
+    <div class="tagline">Every catch counts</div>
+    <nav aria-label="Primary navigation">
+      <ul>
+        <li><a href="#" class="active">Home</a></li>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Crabs</a>
+          <ul>
+            <li><a href="#">King Crab</a></li>
+            <li><a href="#">Mud Crab</a></li>
+            <li><a href="#">Blue Crab</a></li>
+          </ul>
+        </li>
+        <li><a href="#">Lobsters</a></li>
+        <li><a href="#">Clams</a></li>
+        <li><a class="faded" aria-disabled="true">Prawns</a></li>
+        <li><a class="faded" aria-disabled="true">Chilled</a></li>
+        <li><a href="#">Customer Stories</a></li>
+        <li><a href="#">Order Online</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section aria-label="Image gallery Hero Slider">
+      <div class="slides">
+        <img src="hero1.jpg" alt="Fresh Seafood 1" class="slide active" />
+        <img src="hero2.jpg" alt="Fresh Seafood 2" class="slide" />
+        <img src="hero3.jpg" alt="Fresh Seafood 3" class="slide" />
+        <img src="hero4.jpg" alt="Fresh Seafood 4" class="slide" />
+        <img src="hero5.jpg" alt="Fresh Seafood 5" class="slide" />
+      </div>
+    </section>
+    <div class="intro-text" aria-live="polite" aria-atomic="true">
+      Delight your diners with FisherFleet’s premium selection of live seafood — including Crabs, Lobsters, Clams, Prawns, and Chilled specialties. Each catch is professionally sourced, carefully graded, and delivered with consistency you can trust.
+    </div>
+    <section class="product-grid" aria-label="Seafood categories">
+      <div class="product-card">
+        <img src="crab1.jpg" alt="Super meaty live crab" />
+        <h3>Crabs</h3>
+        <p>Super meaty and live — freshest catch</p>
+      </div>
+      <div class="product-card">
+        <img src="lobster-1.jpg" alt="Fresh lobster" />
+        <h3>Lobsters</h3>
+        <p>Trusted quality from best fisheries</p>
+      </div>
+      <div class="product-card">
+        <img src="clam1.jpg" alt="Fresh clams" />
+        <h3>Clams</h3>
+        <p>Premium and perfect for steaming</p>
+      </div>
+      <div class="product-card faded" aria-disabled="true">
+        <img src="prawn-placeholder.jpg" alt="Prawns placeholder" />
+        <h3>Prawns</h3>
+        <p>Coming Soon</p>
+      </div>
+      <div class="product-card faded" aria-disabled="true">
+        <img src="chilled-placeholder.jpg" alt="Chilled seafood placeholder" />
+        <h3>Chilled</h3>
+        <p>Coming Soon</p>
+      </div>
+    </section>
+    <section class="info-block" aria-label="Reasons to choose FisherFleet & Contact Information">
+      <div class="services" role="region" aria-labelledby="services-title">
+        <h2 id="services-title">Why Choose FisherFleet</h2>
+        <ul>
+          <li><strong>Premium Grading</strong> — All our live stocks are handpicked and graded for size, weight, and quality.</li>
+          <li><strong>Consistent Freshness</strong> — Professionally sourced & quality-checked daily to ensure you get only the best seafood.</li>
+          <li><strong>Air-Flown Supply</strong> — Direct from Sri Lanka, India and Indonesia — fresh & uncompromised.</li>
+          <li><strong>Reliable Availability</strong> — Daily stocks, steady supply and timely delivery you can count on.</li>
+        </ul>
+      </div>
+      <div class="contact" role="region" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact FisherFleet</h2>
+        <div class="map">
+          <img src="2025-08-24.jpg" alt="Map to FisherFleet location" />
+        </div>
+        <p><strong>WhatsApp:</strong> <a href="https://wa.me/6588780095" target="_blank" rel="noopener">+65 8878 0095</a></p>
+        <p><strong>Email:</strong> <a href="mailto:sales@fisherfleet.sg">sales@fisherfleet.sg</a></p>
+      </div>
+    </section>
+    <section class="order-online" aria-label="Online ordering information">
+      <h2>Order Online</h2>
+      <p>Scan the QR code below to order seamlessly via WhatsApp</p>
+      <div class="qr-code">
+        <img src="whatsapp-qr-code.jpg" alt="WhatsApp Order QR Code" />
+      </div>
+      <p><a href="https://wa.me/6588780095" target="_blank" class="chat-link">Chat with us on WhatsApp</a></p>
+    </section>
+  </main>
+  <a href="https://wa.me/6588780095" class="whatsapp-float" aria-label="Open WhatsApp chat">💬</a>
+  <script>
+    const slides = document.querySelectorAll('.slides img');
+    let currentIndex = 0;
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === index);
+      });
+    }
+    showSlide(currentIndex);
+    setInterval(() => {
+      currentIndex = (currentIndex + 1) % slides.length;
+      showSlide(currentIndex);
+    }, 5000);
+  </script>
+</body>
+</html>
